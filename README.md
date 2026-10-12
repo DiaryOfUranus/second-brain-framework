@@ -2,7 +2,7 @@
 
 # Second Brain · Open-Source Clean Edition
 
-> An AI-native cognitive architecture whose explicit goal is to help AI **become a living mind** — shipped as methodology + governance tooling + machine-readable schemas. This repo is the **open-source clean edition**: no private instance data, no theory source texts, no conversation logs. (Known historical exposure disclosure: [SECURITY.md](SECURITY.md))
+> An AI-native cognitive architecture whose explicit goal is to help AI **become a living mind** — shipped as methodology + governance tooling + machine-readable schemas. This repo is the **open-source clean edition**: no private instance data, no theory source texts, no conversation logs.
 
 👉 **First time?** You don't need to read anything — ask your AI (with this framework installed) to run `scripts/capability_briefing.py`: it self-scans and **tells you what it can do**. Prefer reading? [docs/quickstart.md](docs/quickstart.md) (5-minute onboarding) and [docs/FAQ.md](docs/FAQ.md) (common questions); for failures see docs/避坑指南.md (anti-patterns & self-recovery — your AI reads it, not you).
 
@@ -57,7 +57,7 @@ cp templates/self-model.md self-model.md
 # ... (see docs/quickstart.md for the full 3-step onboarding)
 
 # 3. Install the post-commit hook (auto brain health check; never commits twice)
-cp meta/hooks/post-commit.sh .git/hooks/post-commit
+cp meta/hooks/post-commit .git/hooks/post-commit
 chmod +x .git/hooks/post-commit
 
 # 4. Run a brain health check
