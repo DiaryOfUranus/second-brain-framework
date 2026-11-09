@@ -1,8 +1,12 @@
 # CHANGELOG — second-brain-framework
 
-> **当前版本：v0.3.8**（与 `second-brain-framework/SKILL.md` frontmatter `version` 一致·此处为唯一版本史）。
+> **当前版本：v0.3.9**（与 `second-brain-framework/SKILL.md` frontmatter `version` 一致·此处为唯一版本史）。
 > 子技能 `skills/*/SKILL.md` 各有独立版本号（1.x 系）——那是各子技能自己的沿革，与本框架版本**不是同一坐标系**，勿对表。
 > 正文中出现的历史版本号（如「v0.3.3 起」「v0.3.6 修」）均为**沿革注记**，非当前版本声明。
+
+## v0.3.9（2026-11-09）
+
+- **SECURITY 披露批入版**：新增根级 `SECURITY.md`（历史 commit 中 scrub.py 硬编码映射之披露·现行树与 v0.3.6+ 已修净·历史透明保留·全历史扫描无 token 入库）；CHANGELOG 补披露注记；双语 README 顶部加披露指针。功能面无变更（承 2026-11 外部安全审阅·B 案「保留历史＋披露」）。
 
 ## SECURITY 披露注记（2026-11-05，不入版）
 
