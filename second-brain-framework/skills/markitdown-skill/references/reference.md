@@ -18,28 +18,31 @@ class MarkItDown:
 
 **Parameters:**
 - `enable_plugins` (bool): Enable 3rd-party plugins (default: False)
-- `llm_client`: OpenAI-compatible client for image descriptions
-- `llm_model` (str): Model name for image descriptions (e.g., "gpt-4o")
+- `llm_client`: Compatible client for image descriptions (optional; local self-hosted or compliance-approved endpoint only)
+- `llm_model` (str): Model name for image descriptions (e.g., a local self-hosted vision model name)
 - `llm_prompt` (str): Custom prompt for image descriptions
-- `docintel_endpoint` (str): Azure Document Intelligence endpoint
+- `docintel_endpoint` (str): Document intelligence service endpoint (optional; local self-hosted or compliance-approved endpoint only)
+
+> **Data compliance:** The bundled `scripts/batch_convert.py` is local-only and never
+> constructs a remote model client or remote document-intelligence endpoint. The optional
+> library parameters above are documented solely for local self-hosted or compliance-approved
+> endpoints; never point them at unapproved third-party or foreign closed-source services.
+> Client construction for such self-hosted endpoints is intentionally omitted here and must
+> be configured explicitly in the user's own compliant environment.
 
 **Example:**
 ```python
 from markitdown import MarkItDown
 
-# Basic usage
+# Basic usage (local-only)
 md = MarkItDown()
 
 # With plugins
 md = MarkItDown(enable_plugins=True)
 
-# With LLM image descriptions
-from openai import OpenAI
-client = OpenAI()
-md = MarkItDown(llm_client=client, llm_model="gpt-4o")
-
-# With Azure Document Intelligence
-md = MarkItDown(docintel_endpoint="https://your-endpoint.cognitiveservices.azure.com/")
+# Optional local self-hosted endpoints (client setup intentionally omitted):
+# md = MarkItDown(llm_client=<local_client>, llm_model="<local-vision-model>")
+# md = MarkItDown(docintel_endpoint="<approved-local-endpoint>")
 ```
 
 ### convert() Method
@@ -244,12 +247,14 @@ markitdown document.pdf -d -e "<endpoint>" -o output.md
 
 **Python:**
 ```python
-md = MarkItDown(docintel_endpoint="<endpoint>")
+# <approved-endpoint> must be self-hosted or compliance-approved
+md = MarkItDown(docintel_endpoint="<approved-endpoint>")
 result = md.convert("document.pdf")
 ```
 
 ### More Info
-https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/
+Consult your document-intelligence provider's official documentation for endpoint setup;
+review data-residency and third-party processing compliance before enabling any remote endpoint.
 
 ## Plugin System
 

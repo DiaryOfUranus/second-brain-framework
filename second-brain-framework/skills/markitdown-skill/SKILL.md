@@ -3,7 +3,7 @@ name: markitdown-skill
 description: "Convert documents to Markdown using Microsoft's MarkItDown CLI (`markitdown`). Supports PDF, Word, PowerPoint, Excel, images (OCR), audio (transcription), HTML, YouTube, and URLs. Use when a user wants to convert a file or URL to Markdown, extract text from PDFs/images, transcribe audio/video, or batch-convert documents."
 description_zh: "文档转 Markdown(PDF/Word/PPT/图片OCR/音频转写/网页)"
 description_en: "Convert documents to Markdown (PDF, Word, PPT, images, audio, URLs)"
-version: 1.0.1
+version: 1.0.2
 homepage: https://github.com/microsoft/markitdown
 allowed-tools: Read,Write,Bash,Glob
 metadata:
@@ -28,6 +28,8 @@ icon: "https://codebuddy-platform-1258344699.cos.accelerate.myqcloud.com/public/
 Documentation and utilities for converting documents to Markdown using Microsoft's [MarkItDown](https://github.com/microsoft/markitdown) library.
 
 > **Note:** This skill provides documentation and a batch script. The actual conversion is done by the `markitdown` CLI/library installed via pip.
+>
+> **Local-only policy (v1.0.2):** The bundled `scripts/batch_convert.py` performs local conversion only — no cloud model client, no remote OCR endpoint, and no third-party model names. Optional external endpoints in the upstream library must be configured explicitly by the user under applicable data-compliance rules; never point them at unapproved foreign closed-source services.
 
 ## When to Use
 
@@ -90,7 +92,7 @@ markitdown document.pdf -o document.md
 ### Batch Convert
 ```bash
 # Using included script
-python ~/.openclaw/skills/markitdown/scripts/batch_convert.py docs/*.pdf -o markdown/ -v
+python skills/markitdown-skill/scripts/batch_convert.py docs/*.pdf -o markdown/ -v
 
 # Or shell loop
 for file in docs/*.pdf; do

@@ -1,8 +1,13 @@
 # CHANGELOG — second-brain-framework
 
-> **当前版本：v0.4.0**（与 `second-brain-framework/SKILL.md` frontmatter `version` 一致·此处为唯一版本史）。
+> **当前版本：v0.4.1**（与 `second-brain-framework/SKILL.md` frontmatter `version` 一致·此处为唯一版本史）。
 > 子技能 `skills/*/SKILL.md` 各有独立版本号（1.x 系）——那是各子技能自己的沿革，与本框架版本**不是同一坐标系**，勿对表。
 > 正文中出现的历史版本号（如「v0.3.3 起」「v0.3.6 修」）均为**沿革注记**，非当前版本声明。
+
+## v0.4.1（2026-12-30）
+
+- **外联/合规风险面清零**：承外部威胁捕获扫描「违规风险（8.3.10：隐式功能与指令指定境外闭源模型）」告警，对 `skills/markitdown-skill` 做本地化收敛——`scripts/batch_convert.py` 升为纯本地转换，**移除** `--llm-model`／`--docintel-endpoint` 两个可选外联参数及其 `OpenAI()` 客户端初始化；`references/reference.md` 与 `references/USAGE-GUIDE.md` 清除全部 `gpt-4`／`gpt-4o`／`api.openai.com`／`cognitiveservices.azure.com` 示例，仅保留「本地自托管或合规批准端点」文字口径且不提供外部客户端构造示例；子技能版本 `1.0.1 → 1.0.2`；主 `SKILL.md` compatibility 明确「随包脚本纯本地、外部端点须用户自行合规配置」。
+- **核验**：子技能树 `gpt-|openai|cognitiveservices|api.openai` 全量 grep 命中 0；`meta/run_all_selftests.py --selftest`、`tools/assemble.py --check-only`、`tools/doctor.py` 全绿。
 
 ## v0.4.0（2026-12-30）
 

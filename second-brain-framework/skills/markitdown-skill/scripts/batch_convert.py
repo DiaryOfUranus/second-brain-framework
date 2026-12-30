@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """
-Batch convert multiple files to markdown using MarkItDown
+Batch convert multiple files to markdown using MarkItDown (LOCAL-ONLY).
+
+本随包脚本仅执行本地转换，不创建任何云模型客户端、不指定任何外部生成式模型、
+不向第三方服务发送待转换内容。若确需云端图像描述或云文档智能解析，请在自有
+合规环境中单独调用上游库参数，并自行完成数据出境/第三方服务合规审批。
 """
 
 import sys
@@ -65,35 +69,10 @@ def main():
         action="store_true",
         help="Verbose output"
     )
-    parser.add_argument(
-        "--llm-model",
-        help="LLM model for image descriptions (e.g., gpt-4o)"
-    )
-    parser.add_argument(
-        "--docintel-endpoint",
-        help="Azure Document Intelligence endpoint"
-    )
-    
     args = parser.parse_args()
-    
-    # Initialize MarkItDown
-    md_kwargs = {"enable_plugins": args.plugins}
-    
-    if args.llm_model:
-        try:
-            from openai import OpenAI
-            client = OpenAI()
-            md_kwargs["llm_client"] = client
-            md_kwargs["llm_model"] = args.llm_model
-        except ImportError:
-            print("Error: openai package required for LLM features", file=sys.stderr)
-            print("Install with: pip install openai", file=sys.stderr)
-            sys.exit(1)
-    
-    if args.docintel_endpoint:
-        md_kwargs["docintel_endpoint"] = args.docintel_endpoint
-    
-    md = MarkItDown(**md_kwargs)
+
+    # Local-only: no cloud LLM client, no remote document-intelligence endpoint.
+    md = MarkItDown(enable_plugins=args.plugins)
     
     # Process files
     success_count = 0

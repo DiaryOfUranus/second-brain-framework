@@ -66,28 +66,31 @@ result = md.convert("document.pdf")
 print(result.text_content)
 ```
 
-### With LLM Image Descriptions
+### With LLM Image Descriptions (Optional · Local Self-Hosted Only)
+
+> Default conversion is local-only. Only enable a vision endpoint if it is locally
+> self-hosted or has passed your organization's data-compliance review.
+> Client construction is intentionally omitted; configure it explicitly in your own
+> compliant environment and never point it at unapproved foreign closed-source services.
 
 ```python
 from markitdown import MarkItDown
-from openai import OpenAI
 
-client = OpenAI()
 md = MarkItDown(
-    llm_client=client,
-    llm_model="gpt-4o",
+    llm_client=<local_client>,
+    llm_model="<local-vision-model>",
     llm_prompt="Describe this image in detail"
 )
 result = md.convert("image.jpg")
 print(result.text_content)
 ```
 
-### Azure Document Intelligence
+### Document Intelligence Endpoint (Optional · Self-Hosted or Approved Only)
 
 ```python
 from markitdown import MarkItDown
 
-md = MarkItDown(docintel_endpoint="https://your-endpoint.cognitiveservices.azure.com/")
+md = MarkItDown(docintel_endpoint="<approved-endpoint>")
 result = md.convert("complex-layout.pdf")
 print(result.text_content)
 ```
@@ -133,8 +136,8 @@ except Exception as e:
 # Simple extraction
 markitdown document.pdf -o document.md
 
-# Complex layouts (Azure)
-markitdown document.pdf -d -e "<endpoint>" -o document.md
+# Complex layouts (self-hosted / approved endpoint only)
+markitdown document.pdf -d -e "<approved-endpoint>" -o document.md
 ```
 
 ### PowerPoint Presentations
@@ -144,10 +147,9 @@ markitdown presentation.pptx -o slides.md
 ```
 
 ```python
-# With LLM image descriptions
-from openai import OpenAI
-md = MarkItDown(llm_client=OpenAI(), llm_model="gpt-4o")
-result = md.convert("presentation.pptx")
+# Optional: local self-hosted vision endpoint only (client setup in your own environment)
+# md = MarkItDown(llm_client=<local_client>, llm_model="<local-vision-model>")
+# result = md.convert("presentation.pptx")
 ```
 
 ### Excel Spreadsheets
@@ -201,23 +203,21 @@ markitdown archive.zip -o contents.md
 
 ```python
 from markitdown import MarkItDown
-from openai import OpenAI
 
+# Convert document locally first
 md = MarkItDown()
-client = OpenAI()
-
-# Convert document
 result = md.convert("contract.pdf")
 
-# Analyze with LLM
-response = client.chat.completions.create(
-    model="gpt-4",
-    messages=[
-        {"role": "system", "content": "Analyze this contract for key terms"},
-        {"role": "user", "content": result.text_content}
-    ]
-)
-print(response.choices[0].message.content)
+# Optional: pass text_content to a local self-hosted or compliance-approved LLM
+# (client setup intentionally omitted; never send sensitive content to unapproved services)
+# response = <local_client>.chat.completions.create(
+#     model="<local-llm>",
+#     messages=[
+#         {"role": "system", "content": "Analyze this contract for key terms"},
+#         {"role": "user", "content": result.text_content}
+#     ]
+# )
+# print(response.choices[0].message.content)
 ```
 
 ### RAG Pipeline

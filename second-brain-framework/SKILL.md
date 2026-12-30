@@ -16,9 +16,11 @@ license: MIT
 compatibility: >
   For agent platforms that load SKILL.md-style instructions (DeepSeek Harness / WorkBuddy
   and other agent workbenches). Python 3.8+ for the meta/ and tools/ scripts; git is
-  optional (used for versioning). No network access and no third-party service required.
+  optional (used for versioning). Bundled scripts are local-only and require no network
+  access or third-party service; optional external model/OCR endpoints are never
+  preconfigured and must be explicitly set up by the user under applicable compliance rules.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   homepage: "https://github.com/DiaryOfUranus/second-brain-framework"
 ---
 
