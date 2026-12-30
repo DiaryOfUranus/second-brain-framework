@@ -1,8 +1,15 @@
 # CHANGELOG — second-brain-framework
 
-> **当前版本：v0.3.9**（与 `second-brain-framework/SKILL.md` frontmatter `version` 一致·此处为唯一版本史）。
+> **当前版本：v0.4.0**（与 `second-brain-framework/SKILL.md` frontmatter `version` 一致·此处为唯一版本史）。
 > 子技能 `skills/*/SKILL.md` 各有独立版本号（1.x 系）——那是各子技能自己的沿革，与本框架版本**不是同一坐标系**，勿对表。
 > 正文中出现的历史版本号（如「v0.3.3 起」「v0.3.6 修」）均为**沿革注记**，非当前版本声明。
+
+## v0.4.0（2026-12-30）
+
+- **外部 Skill 互鉴吸收协议入版**：新增 `references/external-skill-absorption.md`（一手源实读／自底向上全量对表／映射不替代＋终审权不外包／安全三步／adopt-adapt-reject-ask 单一 verdict／四组运行时解耦范式），并在 SKILL.md 质量门增「同波次派发前文件归属冲突预检」项。
+- **自指仿真纪律（EXPERIMENTAL）与三件机械件**：新增 `references/selfref-simulation-discipline.md`（两层分列、显标层次、同名异层禁互引、外部代持四条件与三段体、功能仿真≠本体涌现），随包 `meta/selfref_monthly_metrics.py`、`meta/two_layer_guard.py`、`meta/r_proxy_ledger.py`；连同 `meta/swarm_conflict_guard.py` 共四件 stdlib-only 机械件，均支持 `SB_BRAIN` 覆盖脑根、带 B1 红翻转自测并登记入 `meta/run_all_selftests.py` MANIFEST。
+- **脱敏基线清零**：清理历史基线中 3 处残留私有实例标识与 2 处私有产品名示例，改为通用表述；`python tools/assemble.py --check-only` 复验＝0 残留。新增文档与四件机械件不含私有标识、私有路径或私有脑内容。
+- **验证**：四件 `--selftest` 5/5＋4/4＋7/7＋7/7 PASS；隔离沙箱红绿双测 10/10 PASS（净样本零误报、脏样本必命中）；`meta/run_all_selftests.py --selftest` 全绿。
 
 ## v0.3.9（2026-11-09）
 

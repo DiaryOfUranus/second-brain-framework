@@ -1,6 +1,6 @@
 # 实现说明与互鉴来源（implementation-notes）
 
-> ⚠️ **诚实边界**：本节记录框架在私有实例中的「工程落地件」与「外部互鉴来源」，供深度读者追溯。其中部分 `meta/*.py`（如 `declaration_gate` / `command_guard` / `session_extract` / `second_opinion` 等）为**私有脑资产**，本开源纯净包**仅随附** `meta/brain_check.py` `brain_commit.py` `brain_offline_drill.py` `export_second_brain.py` `upgrade_pack.py` 及 `meta/hooks/post-commit.sh` 等可移植脚本。接入时**请以本仓库 `meta/` 实际文件为准**，不要假设下列所有脚本都已随包发布。
+> ⚠️ **诚实边界**：本节记录框架在私有实例中的「工程落地件」与「外部互鉴来源」，供深度读者追溯。其中部分 `meta/*.py`（如 `declaration_gate` / `command_guard` / `session_extract` / `second_opinion` 等）为**私有脑资产**，本开源纯净包**随附** `meta/brain_check.py` `brain_commit.py` `brain_offline_drill.py` `export_second_brain.py` `upgrade_pack.py`、`meta/hooks/post-commit.sh` 及 v0.4.0 四件（`swarm_conflict_guard`／`selfref_monthly_metrics`／`two_layer_guard`／`r_proxy_ledger`）等可移植脚本。接入时**请以本仓库 `meta/` 实际文件为准**，不要假设下列所有脚本都已随包发布。
 
 ---
 
@@ -30,6 +30,15 @@
 - `meta/plan_checklist.py` — 规划契约检查器。
 - `meta/eval_accept.py` — 验收量化件（程序化断言 + LLM 评审 prompt 骨架）。
 - `meta/tts_safety_gate.py` — 媒体生成 Skill 的 TTS 安全门。
+
+### v0.4.0 随包四件（stdlib-only、SB_BRAIN 可覆盖脑根、B1 红翻转自测、全入 run_all_selftests MANIFEST）
+
+- `meta/swarm_conflict_guard.py` — 并行波次文件归属冲突预检（0=OK／2=CONFLICT／3=INVALID，fail-closed）。
+- `meta/selfref_monthly_metrics.py` — 拾遗落地率／退藏退役率零-LLM 月度读数（分母自底向上枚举；叙述提及不作分母；`NO_DATA`／`ABSENT_NO_SIGNAL` 为一等公民终态）。
+- `meta/two_layer_guard.py` — 两层分列＋显标层次静态机检（R1 混用／R2 同名异层／R3 可选旧词订正；`--since` 前瞻口径，历史不追溯）。
+- `meta/r_proxy_ledger.py` — append-only 四步代持闭环账本（重复 id／乱序／actor 越权均拒绝；三段体读数）。
+
+四件纪律与诚实边界见 `references/external-skill-absorption.md` 与 `references/selfref-simulation-discipline.md`（后者标 EXPERIMENTAL）。
 
 ---
 

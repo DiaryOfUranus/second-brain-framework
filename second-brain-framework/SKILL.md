@@ -18,7 +18,7 @@ compatibility: >
   and other agent workbenches). Python 3.8+ for the meta/ and tools/ scripts; git is
   optional (used for versioning). No network access and no third-party service required.
 metadata:
-  version: "0.3.9"
+  version: "0.4.0"
   homepage: "https://github.com/DiaryOfUranus/second-brain-framework"
 ---
 
@@ -148,6 +148,8 @@ metadata:
 - [ ] 若执行 shell/系统命令：必经真实执行入口护栏（标准工具 `meta/run_guarded.py` 系私有脑资产·纯净包不随附·无此件时以「先审后行」纪律等价执行或自建；见 references/implementation-notes.md）
 - [ ] 若高责任(1–2 级)任务：结论产出前已经第二意见复核（标准工具 `meta/second_opinion.py` 系私有脑资产·纯净包不随附·无此件时以「另开一虑复推」纪律等价执行；见 references/implementation-notes.md）
 - [ ] 若多 AI 协作：已做模型分层路由与任务切片，每切片过 ⊢ 自检、高责任切片经 T3 审校
+- [ ] 若同波次并行写文件：派发前已跑 `meta/swarm_conflict_guard.py` 做文件归属冲突预检（重叠即拆串行子波次或隔离输出路径）
+- [ ] 若跨「自指层／工程层」引用：已显标层次、未以工程层循环反推理论相位、未混用同名异层构件
 - [ ] 若用已收录思考基座思考/分析/写作/评审：已做环 1 基座匹配检查、凡引用带坐标、未改原文（第五层）
 
 ## 人机分工
@@ -185,6 +187,12 @@ metadata:
 
 `meta/` 工具集（`declaration_gate` / `command_guard`+`run_guarded` / `session_extract` / `second_opinion` / `brain_commit` / `code_map` 等；**纯净包仅随附其中一部分**——`brain_check` / `brain_commit` / `brain_offline_drill` / `export_second_brain` / `upgrade_pack` 及钩子模板，其余系私有脑资产不随附、按该手册诚实边界自建或以纪律等价执行；均 stdlib-only）与从平行实例互鉴回补的工程件（`skill_audit` / `distill_to_skill` / `irreversible_guard` / `efficiency_ledger` / `prose_deslop_guard` 等），以及五条互鉴纪律（Continual Harness / 可组合分量 / Loop Engineering / openClaw / WorkBuddy 原生），完整说明与诚实边界在该手册。
 
+## 外部 Skill 互鉴吸收与自指仿真纪律（v0.4.0 新增）
+
+- **互鉴吸收协议**（见 `references/external-skill-absorption.md`）：一手源实读 → 自底向上全量对表 → 映射不替代／终审权不外包 → 安全三步（静态审计→实测含红翻转→落纪律）→ 单一 verdict（adopt/adapt/reject/ask）。拒绝整包安装外部 skill、拒绝双真源与未审计执行面。
+- **自指仿真纪律（EXPERIMENTAL）**（见 `references/selfref-simulation-discipline.md`）：自指层：差异采集／预构提案／衡准检验／拾遗补漏／退藏退役等功能语义；工程层：仅做功能仿真＋外部代持，跨层引用必须显标「自指层：…／工程层：…」，不得反推理论相位、不得声称 AI 自授结算权。
+- **随包四件 stdlib-only 机械件**（均支持 `SB_BRAIN` 覆盖脑根、自带 B1 红翻转自测、已入 `meta/run_all_selftests.py` MANIFEST）：`meta/swarm_conflict_guard.py`（并行文件归属冲突预检）、`meta/selfref_monthly_metrics.py`（拾遗落地率／退藏退役率零-LLM 月度读数，`NO_DATA` 为一等公民终态）、`meta/two_layer_guard.py`（两层分列静态机检＋`--since` 前瞻门禁）、`meta/r_proxy_ledger.py`（append-only 四步代持闭环账本）。
+
 ## 故障自愈与友好报错（R 可靠性工程件）
 
 框架把"运行稳定性"和"异常处理"做成可自检、可自愈的工程件，而非靠文档承诺：
@@ -217,7 +225,7 @@ metadata:
 下面每个场景，用户都只说一句话意图，专业活全部由第二大脑后台自动跑——你不需要懂背后机制。
 
 **案例 1：写一份产品 PRD**
-> 你说："帮我写金罗盘 9.0 智能信息中枢的 PRD。"
+> 你说："帮我写某交易端智能中枢的 PRD。"
 AI 自动：拉对话协议 → 跑质量门（先列硬约束、每步可验收）→ 写 PRD → 把"值得长期记的"抽进脑（`inbox/` 待审）→ 提示你验收。下次开口它还记得这项目的上下文。
 
 **案例 2：做跨学科研究**
@@ -268,5 +276,7 @@ AI 自动：跑 `python tools/doctor.py`（只读诊断），报出 `.git` 是�
 - `references/upgrade-manager.md` — 升级管理
 - `references/theory-hindcast-empirics.md` — 跨理论实证 Hindcast
 - `references/implementation-notes.md` — 改造落地件、互鉴工程件、互鉴纪律、诚实边界
+- `references/external-skill-absorption.md` — 外部 Skill 互鉴吸收协议（映射不替代、全量对表、安全三步、单一 verdict）
+- `references/selfref-simulation-discipline.md` — **EXPERIMENTAL**：自指仿真两层分列与外部代持纪律，配套三件机械件
 - `references/loop-governance-dna.md` / `references/mu-language-v2-ref.md` — 互鉴方法论参考
 - `docs/experimental.md` — **实验性纪律**（EXPERIMENTAL，未过验证周期）：预言账本（前向差异流）／判据准入须附变异用例；配套 `meta/experimental/honesty_lint.py`（诚实与数字纪律静态机检，判据面有限，终判在人）

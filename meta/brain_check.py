@@ -28,12 +28,12 @@ brain_check.py — 第二大脑·脑健康检查器 (v1.2, 开源便携版)
                        主体提交（全量枚举判据，防"只校当前版本行"的漏检）；
                     ★ v1.2：VERSION.json 合法但缺 versions[] 时改报黄
                        「本判据当前不可触发」——判据不可与"未激活"同形
-                       （承问枢 v0.3.1 补丁建议二；恒绿模式在 v1.1 实锤）。
+                       （承外部评审 v0.3.1 补丁建议二；恒绿模式在 v1.1 实锤）。
   8. 行尾一致性  ：v1.2 新增（承弦枢框架层两案·案一）。WARN 档不判红：
                     检脑根五册（index/ledger/CHANGELOG/failures/MEMORY，存在者）
                     ① CRLF 与裸 LF 混用 ② 行内嵌 CR（CR 不在行尾＝上次编辑
                     把 \r 挤进行中的损伤签名）。.cmd 类必须 CRLF 的文件不在受审面。
-  9. 自检覆盖    ：v1.2 新增（承问枢 v0.3.1 补丁建议一案2，替代不存在之
+  9. 自检覆盖    ：v1.2 新增（承外部评审 v0.3.1 补丁建议一案2，替代不存在之
                     check_gates——实测 check_gates 在框架全历史从未存在，
                     grep 计数 13 commit＋6 zip 全 0）。WARN 档：meta/*.py 中
                     凡源码含判词（PASS/FAIL/证伪/悬空/不可判/红线）却既无
@@ -171,7 +171,7 @@ def check_ledger(results):
     for e in entries:
         head = e.split("\n", 1)[0]  # 首行用于显示
         # v1.2：豁免仅认显式记号（✅ 或 ［已核销 类前缀），禁散文词（核销/处置
-        # 出现在正文任何位置即误豁免——问枢实测少报 17 条，失真方向恒定只少不多报）
+        # 出现在正文任何位置即误豁免——外部评审实测少报 17 条，失真方向恒定只少不多报）
         closed = ("✅" in e) or bool(re.search(r"[［\[〔]\s*已核销", e))
         if ("触发:" not in e) and ("触发：" not in e) and not closed:
             bad.append(("无触发条件", head[:60]))
@@ -183,7 +183,7 @@ def check_ledger(results):
             results.append(("红", "台账违规",
                             f"活跃条目存在协议违规 {len(bad)} 处（前5）：{detail}"))
 
-    # ★ v1.2 影子读数（承问枢 v0.3.1 补丁建议四·F-AUDIT-02，升门时点各家自决）：
+    # ★ v1.2 影子读数（承外部评审 v0.3.1 补丁建议四·F-AUDIT-02，升门时点各家自决）：
     #   豁免面收紧为仅显式记号后，同时打印"若沿用旧散文词口径会少报几条"，
     #   只报数不判红——让"豁免面有多漏"可见。失真方向恒定（只少报不多报）。
     try:
@@ -293,7 +293,7 @@ def check_version_pointer(results):
 
     # --- a. commit 指针 ≡ 版本主体提交 ---
     # v1.2：缺 versions[] 时不再静默（v1.1 在此路径整块不触发＝恒绿模式，
-    # 问枢 10-06 首装实锤）——改报黄具名「本判据当前不可触发」。
+    # 外部评审 10-06 首装实锤）——改报黄具名「本判据当前不可触发」。
     if not ent_commit:
         results.append(("黄", "版本指针",
                         "VERSION.json 缺 versions[] 主体提交登记 ⇒ 版本指针判据"
@@ -359,7 +359,7 @@ def check_line_endings(results):
 
 
 def check_selftest_coverage(results):
-    """⑨自检覆盖（v1.2 新增，承问枢 v0.3.1 补丁建议一案2；WARN 档）。
+    """⑨自检覆盖（v1.2 新增，承外部评审 v0.3.1 补丁建议一案2；WARN 档）。
 
     meta/*.py 中凡源码含判词关键词（PASS/FAIL/证伪/悬空/不可判/红线）却
     既无 --selftest 旗、又不在 tests/ 夹具目录者报黄——提醒"判据存在≠判据会触发"，

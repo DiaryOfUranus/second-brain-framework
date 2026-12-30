@@ -53,6 +53,15 @@ MANIFEST = [
                                             "..", "second-brain-framework",
                                             "scripts", "ledger_writer.py"),
                                          "--selftest"]),
+    # v0.4.0 新增四件（每件自带 B1 红翻转自测，required 档）
+    ("swarm_conflict_guard", "required", [PY, __import__("os").path.join(
+        __import__("os").path.dirname(__file__), "swarm_conflict_guard.py"), "--selftest"]),
+    ("selfref_monthly_metrics", "required", [PY, __import__("os").path.join(
+        __import__("os").path.dirname(__file__), "selfref_monthly_metrics.py"), "--selftest"]),
+    ("two_layer_guard", "required", [PY, __import__("os").path.join(
+        __import__("os").path.dirname(__file__), "two_layer_guard.py"), "--selftest"]),
+    ("r_proxy_ledger", "required", [PY, __import__("os").path.join(
+        __import__("os").path.dirname(__file__), "r_proxy_ledger.py"), "--selftest"]),
     # 示例 2（data-gated）：一个会探测环境并大声拒绝的检查器占位。
     # 把它换成你的真实检查器；缺失前置时请让它打印「REFUSED: 缺 X」并以
     # 非零码退出（推荐约定：exit 69 = 环境缺失）。
